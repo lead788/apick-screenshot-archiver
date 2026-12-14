@@ -1,0 +1,44 @@
+{
+  "id": "apick-screenshot-archiver",
+  "bin": "screenshot-archiver",
+  "title": "웹페이지 스크린샷 보관",
+  "description": "URL 목록을 PNG 화면 캡처로 저장해 증빙·기록용으로 보관합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/url_screenshot",
+      "params": {
+        "url": "{input}"
+      },
+      "output": "binary",
+      "saveExt": "png"
+    }
+  ],
+  "columns": [
+    {
+      "name": "URL",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    },
+    {
+      "name": "크기(bytes)",
+      "path": [
+        "파일크기"
+      ],
+      "fmt": "num"
+    }
+  ]
+}

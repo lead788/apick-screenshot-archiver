@@ -1,0 +1,32 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/url_screenshot": {
+      "__binary": "bW9jay1wbmctYnl0ZXM=",
+      "cost": 10
+    }
+  },
+  "expect": {
+    "URL": "https://example.com/"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com",
+      "URL": "https://example.com/",
+      "저장 파일": "out\\screenshot-archiver_https_example.com.png",
+      "크기(bytes)": 14,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/url_screenshot"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/"
+  }
+}
